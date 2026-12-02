@@ -1,0 +1,123 @@
+<main>
+    <div class="container-fluid px-4">
+        <div class="d-flex justify-content-between align-items-end">
+            <h1 class="mt-4">User List</h1>
+            <a href="/admin/users/create" class="btn btn-primary">Create</a>
+        </div>
+        <ol class="breadcrumb mb-4">
+            <li class="breadcrumb-item"><a href="/admin/">Dashboard</a></li>
+            <li class="breadcrumb-item active">User List</li>
+        </ol>
+
+        <div class="row justify-content-between mb-3">
+            <div class="col-2">
+                <select class="form-select">
+                    <option selected value="5">5</option>
+                    <option value="10">10</option>
+                    <option value="15">15</option>
+                    <option value="20">20</option>
+                </select>
+            </div>
+
+            <div class="col-4">
+                <div class="mb-3">
+                    <input type="text" class="form-control" id="exampleFormControlInput1" placeholder="Search">
+                </div>
+            </div>
+        </div>
+
+        <table class="table">
+            <thead>
+                <tr>
+                    <th scope="col">#</th>
+                    <th scope="col">Full name</th>
+                    <th scope="col">Email</th>
+                    <th scope="col">Phone</th>
+                    <th scope="col">Address</th>
+                    <th scope="col">Avatar</th>
+                    <th scope="col">Role</th>
+                    <th scope="col"></th>
+                </tr>
+            </thead>
+            <tbody>
+                <% users.forEach(function(user, index) { %>
+                    <tr>
+                        <th scope="row">
+                            <%= index + 1 %>
+                        </th>
+                        <td>
+                            <%= user.fullname %>
+                        </td>
+                        <td>
+                            <%= user.email %>
+                        </td>
+                        <td>
+                            <%= user.phone %>
+                        </td>
+                        <td>
+                            <%= user.address %>
+                        </td>
+                        <td>
+                            <img src="<%= user.avatar == null ? '/images/users/default.png' : user.avatar %>"
+                                height="100" width="100" alt="">
+                        </td>
+                        <td>
+                            <%= user.role.name %>
+                        </td>
+                        <td>
+                            <a class="btn btn-warning" href="/admin/users/edit/<%= user.id %>">Edit</a>
+                            <button onclick="deleteClick('<%= user.id %>', '<%= user.avatar %>')" type="button"
+                                class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#deleteModal">
+                                Delete
+                            </button>
+                        </td>
+                    </tr>
+                    <% }); %>
+            </tbody>
+        </table>
+
+        <div class="d-flex justify-content-between align-items-center">
+            <p>Showing 1 to 10 of 57 entries
+            </p>
+            <nav aria-label="Page navigation example">
+                <ul class="pagination">
+                    <li class="page-item"><a class="page-link" href="#">Previous</a></li>
+                    <li class="page-item"><a class="page-link" href="#">1</a></li>
+                    <li class="page-item"><a class="page-link" href="#">2</a></li>
+                    <li class="page-item"><a class="page-link" href="#">3</a></li>
+                    <li class="page-item"><a class="page-link" href="#">Next</a></li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+</main>
+
+<!-- Modal -->
+<div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Delete?</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-footer">
+                <form action="/admin/users/destroy" method="post">
+                    <input id="delete_user_id" type="hidden" name="id" value="">
+                    <input id="delete_user_avatar" type="hidden" name="avatar" value="">
+                    <button type="submit" class="btn btn-danger" data-bs-dismiss="modal">Submit</button>
+                </form>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const deleteClick = (id, avatar) => {
+        const deleteInputHidden = document.querySelector("#delete_user_id");
+        const deleteAvatarHidden = document.querySelector('#delete_user_avatar')
+        deleteInputHidden.value = id;
+        deleteAvatarHidden.value = avatar;
+    }
+
+</script>

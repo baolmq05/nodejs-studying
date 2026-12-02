@@ -12,9 +12,64 @@ datasource db {
   provider = "mysql"
 }
 
+model Role {
+  id          Int    @id @default(autoincrement())
+  name        String @db.VarChar(255)
+  description String @db.Text
+  users       User[]
+
+  @@map("roles")
+}
+
 model User {
-  id       Int     @id @default(autoincrement())
-  fullname String
-  age      Int
-  address  String?
+  id           Int     @id @default(autoincrement())
+  email        String  @db.VarChar(255)
+  password     String  @db.VarChar(255)
+  fullname     String
+  address      String?
+  phone        String? @db.VarChar(11)
+  account_type String  @db.Text
+  avatar       String? @db.Text
+  role         Role    @relation(fields: [role_id], references: [id])
+  role_id      Int
+  orders       Order[]
+
+  @@map("users")
+}
+
+model Product {
+  id                 Int           @id @default(autoincrement())
+  name               String        @db.Text
+  price              BigInt
+  image              String?       @db.Text
+  detail_description String        @db.Text
+  short_description  String        @db.Text
+  quantity           BigInt
+  sold               BigInt?
+  factory            String        @db.Text // NSX
+  target             String        @db.Text
+  order_details      OrderDetail[]
+
+  @@map("products")
+}
+
+model Order {
+  id            Int           @id @default(autoincrement())
+  total_price   BigInt
+  user          User          @relation(fields: [user_id], references: [id])
+  user_id       Int
+  order_details OrderDetail[]
+
+  @@map("orders")
+}
+
+model OrderDetail {
+  id         Int     @id @default(autoincrement())
+  quantity   BigInt
+  order      Order   @relation(fields: [order_id], references: [id])
+  order_id   Int
+  product    Product @relation(fields: [product_id], references: [id])
+  product_id Int
+
+  @@map("order_details")
 }

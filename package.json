@@ -40,14 +40,21 @@
   "dependencies": {
     "@prisma/adapter-mariadb": "^7.10.1",
     "@prisma/client": "^7.10.1",
+    "bcrypt": "^6.0.0",
     "dotenv": "16.4.7",
     "ejs": "3.1.10",
     "express": "5.0.1",
-    "mysql2": "3.12.0"
+    "express-ejs-layouts": "^2.5.1",
+    "multer": "^2.5.0",
+    "mysql2": "3.12.0",
+    "uuid": "^14.0.3"
   },
   "devDependencies": {
+    "@types/bcrypt": "^6.0.0",
     "@types/ejs": "3.1.5",
     "@types/express": "5.0.0",
+    "@types/express-ejs-layouts": "^2.5.4",
+    "@types/multer": "^2.3.0",
     "@types/node": "22.10.7",
     "nodemon": "3.1.9",
     "prisma": "^7.10.1",

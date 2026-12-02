@@ -1,0 +1,86 @@
+<style>
+    /* #preview-container {
+        display: none;
+    } */
+</style>
+
+<main>
+    <div class="container-fluid px-4">
+        <h1 class="mt-4">User Edit</h1>
+        <ol class="breadcrumb mb-4">
+            <li class="breadcrumb-item"><a href="/admin/users">User List</a></li>
+            <li class="breadcrumb-item active">User Edit</li>
+        </ol>
+
+        <form action="/admin/users/update" method="post" enctype="multipart/form-data" class="row">
+            <div class="col-6">
+                <input type="hidden" name="id" value="<%= user.id %>">
+                <input type="hidden" name="oldAvatar" value="<%= user.avatar %>">
+                <div class="mb-3">
+                    <label for="fullName" class="form-label">Full name</label>
+                    <input type="text" name="fullname" class="form-control" id="fullName" placeholder="Le Minh Quoc Bao"
+                        value="<%= user.fullname %>">
+                </div>
+                <div class="mb-3">
+                    <label for="email" class="form-label">Email</label>
+                    <input type="email" name="email" class="form-control" id="email" placeholder="bao@gmail.com"
+                        value="<%= user.email %>">
+                </div>
+                <div class=" mb-3">
+                    <label for="address" class="form-label">Address</label>
+                    <input type="text" name="address" class="form-control" id="address"
+                        placeholder="Nguyen Van Cu Street" value="<%= user.address %>">
+                </div>
+                <div class=" mb-3">
+                    <label for="phone" class=" form-label">Phone</label>
+                    <input type="text" name="phone" class="form-control" id="phone" placeholder="0563598248"
+                        value="<%= user.phone %>">
+                </div>
+                <div class=" mb-3">
+                    <label for="password" class=" form-label">Password</label>
+                    <input type="password" name="password" class="form-control" id="password"
+                        value="<%= user.password %>">
+                </div>
+            </div>
+            <div class=" col-6">
+                <div class="mb-3">
+                    <label for="image" class=" form-label">Avatar</label>
+                    <input type="file" name="avatar" class="form-control" id="image" accept=".png, .jpg, .jpeg">
+                </div>
+                <div class="mb-3" id="preview-container">
+                    <img id="preview-image" src="<%= user.avatar %>" height="100" width="100" alt="">
+                </div>
+                <div class="mb-3">
+                    <label for="image" class=" form-label">Role</label>
+                    <select class="form-select" name="role_id" aria-label="Default select example">
+                        <% roles.forEach((role)=> { %>
+                            <option <%=user.role.id==role.id ? "selected" : "" %> value="<%= role.id %>">
+                                    <%= role.name %>
+                            </option>
+                            <% }); %>
+                    </select>
+                </div>
+                <div class="d-flex justify-content-end mb-3 gap-2">
+                    <a href="/admin/users" class="btn btn-dark">Back</a>
+                    <button type="submit" class="btn btn-primary">Submit</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</main>
+
+<script>
+    const inputFile = document.getElementById("image");
+    const previewContainer = document.getElementById("preview-container");
+    const previewImage = document.getElementById("preview-image");
+
+    inputFile.addEventListener('change', event => {
+        if (event.target.files.length > 0) {
+            previewImage.src = URL.createObjectURL(
+                event.target.files[0],
+            );
+
+            previewContainer.style.display = 'block';
+        }
+    })
+</script>
